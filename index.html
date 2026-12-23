@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roll For It — YouTube</title>
+<meta name="description" content="Abre el canal Roll For It en la app de YouTube y suscríbete con un toque.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: #0a0a0a;
+    color: #f5eeda;
+    font-family: Georgia, 'Times New Roman', serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  .card { text-align: center; max-width: 420px; width: 100%; }
+  .d20 {
+    width: 84px; height: 84px; margin: 0 auto 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  h1 {
+    font-size: 30px; letter-spacing: 3px; color: #d4af37;
+    text-transform: uppercase; margin-bottom: 8px; font-weight: bold;
+  }
+  .sub {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px; color: #cbbf9d; margin-bottom: 34px; line-height: 1.5;
+  }
+  .btn {
+    display: block; width: 100%;
+    background: linear-gradient(180deg, #e8c95a, #b8912a);
+    color: #141005; text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 19px; font-weight: bold;
+    padding: 18px 20px; border-radius: 12px;
+    border: 1px solid #f0d97a;
+    box-shadow: 0 6px 22px rgba(212,175,55,.28);
+    cursor: pointer;
+  }
+  .btn:active { transform: scale(.985); }
+  .hint {
+    margin-top: 18px; font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px; color: #8d8163; line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="d20" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="84" height="84">
+        <polygon points="50,4 93,30 93,72 50,96 7,72 7,30" fill="none" stroke="#d4af37" stroke-width="3"/>
+        <polygon points="50,4 93,72 7,72" fill="none" stroke="#d4af37" stroke-width="2"/>
+        <polygon points="50,4 50,60 93,72 7,72" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.7"/>
+        <text x="50" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#d4af37">20</text>
+      </svg>
+    </div>
+    <h1>Roll For It</h1>
+    <p class="sub">D&amp;D en formato corto: reglas, combos y una campaña que juegas tú.</p>
+    <a class="btn" id="go" href="https://www.youtube.com/@RollForItDND?sub_confirmation=1">Abrir YouTube y suscribirme</a>
+    <p class="hint">Se abre en la app de YouTube, donde ya tienes tu cuenta: suscribirte es un solo toque.</p>
+  </main>
+
+<script>
+(function () {
+  var WEB = "https://www.youtube.com/@RollForItDND?sub_confirmation=1";
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+  function openYouTube() {
+    if (isAndroid) {
+      // Intent con paquete de la app de YouTube; si no está, cae a la web.
+      window.location.href =
+        "intent://www.youtube.com/@RollForItDND?sub_confirmation=1" +
+        "#Intent;scheme=https;package=com.google.android.youtube;" +
+        "S.browser_fallback_url=" + encodeURIComponent(WEB) + ";end";
+    } else if (isIOS) {
+      // Esquema de la app; si no abre, cae a la web tras un instante.
+      var t = Date.now();
+      window.location.href = "youtube://www.youtube.com/@RollForItDND?sub_confirmation=1";
+      setTimeout(function () {
+        if (Date.now() - t < 1600) { window.location.href = WEB; }
+      }, 1200);
+    } else {
+      window.location.href = WEB;
+    }
+  }
+
+  // El botón hace el mismo intento, pero con gesto del usuario
+  // (los navegadores internos a veces bloquean el salto automático).
+  document.getElementById("go").addEventListener("click", function (e) {
+    e.preventDefault();
+    openYouTube();
+  });
+
+  // Intento automático al cargar.
+  window.addEventListener("load", function () {
+    setTimeout(openYouTube, 350);
+  });
+})();
+</script>
+</body>
+</html>
